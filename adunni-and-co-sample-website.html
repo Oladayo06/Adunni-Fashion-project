@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Adunni & Co — Ready-to-Wear</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --clay-dark: #1F1410;
+      --clay-darker: #16100C;
+      --ivory: #F2E8DC;
+      --ivory-dim: #C9BCA9;
+      --rust: #C8763A;
+      --rust-bright: #E0915A;
+      --forest: #3D4A3D;
+      --line: rgba(242, 232, 220, 0.14);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--clay-dark);
+      color: var(--ivory);
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    h1,
+    h2,
+    h3,
+    .display {
+      font-family: 'Fraunces', serif;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    .wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation-duration: 0.001ms !important;
+        transition-duration: 0.001ms !important;
+      }
+    }
+
+    /* ---------- NAV ---------- */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(31, 20, 16, 0.88);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 24px;
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    .logo {
+      font-family: 'Fraunces', serif;
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    .logo span {
+      color: var(--rust-bright);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      font-size: 14px;
+      color: var(--ivory-dim);
+    }
+
+    .nav-links a:hover {
+      color: var(--ivory);
+    }
+
+    .nav-cta {
+      background: var(--rust);
+      color: var(--clay-darker);
+      padding: 10px 20px;
+      border-radius: 2px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+    }
+
+    .nav-cta:hover {
+      background: var(--rust-bright);
+    }
+
+    .nav-mobile-hide {
+      display: flex;
+    }
+
+    @media (max-width:760px) {
+      .nav-mobile-hide {
+        display: none;
+      }
+
+      .logo {
+        font-size: 18px;
+      }
+    }
+
+    /* ---------- HERO ---------- */
+    .hero {
+      position: relative;
+      padding: 90px 24px 70px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .hero-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 56px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--rust-bright);
+      margin-bottom: 22px;
+      font-weight: 600;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 24px;
+      height: 1px;
+      background: var(--rust-bright);
+    }
+
+    .hero h1 {
+      font-size: clamp(40px, 5.4vw, 68px);
+      line-height: 1.04;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--rust-bright);
+    }
+
+    .hero p {
+      font-size: 17px;
+      line-height: 1.6;
+      color: var(--ivory-dim);
+      max-width: 440px;
+      margin-bottom: 34px;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--rust);
+      color: var(--clay-darker);
+      padding: 15px 28px;
+      border-radius: 2px;
+      font-weight: 600;
+      font-size: 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .btn-primary:hover {
+      background: var(--rust-bright);
+      transform: translateY(-1px);
+    }
+
+    .btn-ghost {
+      border: 1px solid var(--line);
+      color: var(--ivory);
+      padding: 15px 28px;
+      border-radius: 2px;
+      font-weight: 500;
+      font-size: 14px;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--rust-bright);
+      background: rgba(200, 118, 58, 0.08);
+    }
+
+    .hero-visual {
+      position: relative;
+      aspect-ratio: 4/5;
+      background: linear-gradient(155deg, #2A1B14, #1A110D);
+      border: 1px solid var(--line);
+      border-radius: 3px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .hero-visual::before {
+      content: "ADUNNI";
+      position: absolute;
+      font-family: 'Fraunces', serif;
+      font-size: 140px;
+      font-weight: 300;
+      color: rgba(242, 232, 220, 0.04);
+      letter-spacing: 0.05em;
+      white-space: nowrap;
+    }
+
+    .hero-tag {
+      position: absolute;
+      bottom: 20px;
+      left: 20px;
+      right: 20px;
+      background: rgba(22, 16, 12, 0.85);
+      backdrop-filter: blur(6px);
+      border: 1px solid var(--line);
+      border-radius: 2px;
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .hero-tag .name {
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .hero-tag .price {
+      font-size: 13px;
+      color: var(--rust-bright);
+      font-weight: 600;
+    }
+
+    @media (max-width:880px) {
+      .hero-inner {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding: 50px 20px 50px;
+      }
+
+      .hero-visual {
+        aspect-ratio: 16/10;
+        order: -1;
+      }
+    }
+
+    /* ---------- TRUST STRIP ---------- */
+    .trust {
+      border-bottom: 1px solid var(--line);
+      padding: 22px 24px;
+    }
+
+    .trust-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 12.5px;
+      color: var(--ivory-dim);
+      letter-spacing: 0.03em;
+    }
+
+    .trust-inner span {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--rust-bright);
+    }
+
+    /* ---------- SECTION HEADER ---------- */
+    .section {
+      padding: 80px 24px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 48px;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(28px, 3.4vw, 40px);
+    }
+
+    .section-head p {
+      color: var(--ivory-dim);
+      font-size: 14.5px;
+      max-width: 340px;
+      line-height: 1.6;
+    }
+
+    .section-num {
+      font-family: 'Inter', sans-serif;
+      font-size: 12px;
+      color: var(--ivory-dim);
+      letter-spacing: 0.1em;
+    }
+
+    /* ---------- LOOKBOOK RACK (signature element) ---------- */
+    .rack-scroll {
+      display: flex;
+      gap: 18px;
+      overflow-x: auto;
+      padding-bottom: 16px;
+      scrollbar-width: thin;
+      scrollbar-color: var(--rust) transparent;
+      scroll-snap-type: x mandatory;
+    }
+
+    .rack-scroll::-webkit-scrollbar {
+      height: 5px;
+    }
+
+    .rack-scroll::-webkit-scrollbar-thumb {
+      background: var(--rust);
+      border-radius: 4px;
+    }
+
+    .rack-scroll::-webkit-scrollbar-track {
+      background: rgba(242, 232, 220, 0.06);
+    }
+
+    .garment {
+      flex: 0 0 250px;
+      scroll-snap-align: start;
+      border: 1px solid var(--line);
+      border-radius: 3px;
+      overflow: hidden;
+      background: var(--clay-darker);
+      transition: border-color 0.25s, transform 0.25s;
+    }
+
+    .garment:hover {
+      border-color: var(--rust);
+      transform: translateY(-4px);
+    }
+
+    .garment-img {
+      aspect-ratio: 3/4;
+      background: linear-gradient(160deg, #2D1D15, #1B130E);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .garment-img span {
+      font-family: 'Fraunces', serif;
+      font-style: italic;
+      font-size: 15px;
+      color: rgba(242, 232, 220, 0.22);
+    }
+
+    .garment-info {
+      padding: 16px;
+    }
+
+    .garment-info .gname {
+      font-size: 14.5px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .garment-info .gtype {
+      font-size: 12px;
+      color: var(--ivory-dim);
+      margin-bottom: 10px;
+    }
+
+    .garment-info .gprice {
+      font-size: 14px;
+      color: var(--rust-bright);
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .gbuy {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      padding: 10px;
+      border: 1px solid var(--line);
+      border-radius: 2px;
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .gbuy:hover {
+      background: var(--rust);
+      border-color: var(--rust);
+      color: var(--clay-darker);
+    }
+
+    /* ---------- ABOUT / SPLIT ---------- */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .about-visual {
+      aspect-ratio: 1/1;
+      background: linear-gradient(135deg, var(--forest), #252E25);
+      border-radius: 3px;
+      border: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .about-visual span {
+      font-family: 'Fraunces', serif;
+      font-style: italic;
+      font-size: 22px;
+      color: rgba(242, 232, 220, 0.5);
+      text-align: center;
+      padding: 0 30px;
+    }
+
+    .about-text h2 {
+      font-size: clamp(26px, 3.2vw, 36px);
+      margin-bottom: 20px;
+    }
+
+    .about-text p {
+      color: var(--ivory-dim);
+      font-size: 15.5px;
+      line-height: 1.75;
+      margin-bottom: 16px;
+      max-width: 480px;
+    }
+
+    .about-stats {
+      display: flex;
+      gap: 40px;
+      margin-top: 32px;
+      flex-wrap: wrap;
+    }
+
+    .stat-num {
+      font-family: 'Fraunces', serif;
+      font-size: 30px;
+      color: var(--rust-bright);
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--ivory-dim);
+      letter-spacing: 0.04em;
+      margin-top: 4px;
+    }
+
+    @media (max-width:860px) {
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ---------- HOW TO BUY ---------- */
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--line);
+      border: 1px solid var(--line);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    .step {
+      background: var(--clay-darker);
+      padding: 32px 26px;
+    }
+
+    .step-mark {
+      font-family: 'Fraunces', serif;
+      font-style: italic;
+      font-size: 15px;
+      color: var(--rust-bright);
+      margin-bottom: 18px;
+    }
+
+    .step h3 {
+      font-size: 18px;
+      margin-bottom: 10px;
+      font-weight: 500;
+    }
+
+    .step p {
+      font-size: 14px;
+      color: var(--ivory-dim);
+      line-height: 1.6;
+    }
+
+    @media (max-width:760px) {
+      .steps {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ---------- CONTACT / FOOTER CTA ---------- */
+    .cta-section {
+      padding: 90px 24px;
+      text-align: center;
+      background: linear-gradient(180deg, var(--clay-dark), var(--clay-darker));
+    }
+
+    .cta-section h2 {
+      font-size: clamp(30px, 4.4vw, 48px);
+      max-width: 680px;
+      margin: 0 auto 18px;
+      line-height: 1.12;
+    }
+
+    .cta-section p {
+      color: var(--ivory-dim);
+      font-size: 15.5px;
+      margin-bottom: 34px;
+    }
+
+    .cta-row {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    footer {
+      padding: 40px 24px;
+      border-top: 1px solid var(--line);
+    }
+
+    .footer-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-inner .logo {
+      font-size: 18px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 24px;
+      font-size: 13px;
+      color: var(--ivory-dim);
+    }
+
+    .footer-copy {
+      font-size: 12px;
+      color: var(--ivory-dim);
+      width: 100%;
+      text-align: center;
+      margin-top: 24px;
+      opacity: 0.6;
+    }
+
+    /* fade-in on load */
+    .fade-up {
+      animation: fadeUp 0.7s ease both;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .fade-up.d1 {
+      animation-delay: 0.08s;
+    }
+
+    .fade-up.d2 {
+      animation-delay: 0.16s;
+    }
+
+    .fade-up.d3 {
+      animation-delay: 0.24s;
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav>
+    <div class="nav-inner">
+      <div class="logo">Adunni <span>&Co</span></div>
+      <div class="nav-links nav-mobile-hide">
+        <a href="#collection">Collection</a>
+        <a href="#about">About</a>
+        <a href="#how">How To Order</a>
+      </div>
+      <a href="#contact" class="nav-cta">Order on WhatsApp</a>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <div>
+        <div class="eyebrow fade-up">Lagos, Nigeria</div>
+        <h1 class="fade-up d1">Pieces built for <em>real</em> women, real days.</h1>
+        <p class="fade-up d2">Adunni & Co designs ready-to-wear pieces for the woman who moves between the office, the
+          owambe, and everywhere in between. No stress, no long DM stories, just clean pieces, fair prices, and quick
+          delivery across Nigeria.</p>
+        <div class="hero-btns fade-up d3">
+          <a href="#collection" class="btn-primary">View Collection ↓</a>
+          <a href="#contact" class="btn-ghost">Chat On WhatsApp</a>
+        </div>
+      </div>
+      <div class="hero-visual fade-up d2">
+        <div class="hero-tag">
+          <span class="name">The Eko Wrap Dress</span>
+          <span class="price">₦24,500</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="trust">
+    <div class="trust-inner">
+      <span><span class="dot"></span>Pay directly, no stress</span>
+      <span><span class="dot"></span>Delivery nationwide</span>
+      <span><span class="dot"></span>Fast WhatsApp support</span>
+      <span><span class="dot"></span>Trusted by 200+ customers</span>
+    </div>
+  </div>
+
+  <section class="section" id="collection">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <h2>This week's rack</h2>
+          <p>A small, considered drop. Once a piece sells out, it's gone, so don't sleep on it.</p>
+        </div>
+        <div class="section-num">04 PIECES</div>
+      </div>
+      <div class="rack-scroll">
+        <div class="garment">
+          <div class="garment-img"><span>Eko Wrap Dress</span></div>
+          <div class="garment-info">
+            <div class="gname">The Eko Wrap Dress</div>
+            <div class="gtype">Ankara blend · Sizes 8–18</div>
+            <div class="gprice">₦24,500</div>
+            <a href="#contact" class="gbuy">Buy on WhatsApp →</a>
+          </div>
+        </div>
+        <div class="garment">
+          <div class="garment-img"><span>Lekki Two-Piece</span></div>
+          <div class="garment-info">
+            <div class="gname">Lekki Two-Piece Set</div>
+            <div class="gtype">Linen · Sizes 8–16</div>
+            <div class="gprice">₦31,000</div>
+            <a href="#contact" class="gbuy">Buy on WhatsApp →</a>
+          </div>
+        </div>
+        <div class="garment">
+          <div class="garment-img"><span>Ire Blouse</span></div>
+          <div class="garment-info">
+            <div class="gname">The Ire Blouse</div>
+            <div class="gtype">Cotton poplin · Sizes 6–20</div>
+            <div class="gprice">₦15,800</div>
+            <a href="#contact" class="gbuy">Buy on WhatsApp →</a>
+          </div>
+        </div>
+        <div class="garment">
+          <div class="garment-img"><span>Owambe Gown</span></div>
+          <div class="garment-info">
+            <div class="gname">The Owambe Gown</div>
+            <div class="gtype">Satin · Made to order</div>
+            <div class="gprice">₦48,000</div>
+            <a href="#contact" class="gbuy">Buy on WhatsApp →</a>
+          </div>
+        </div>
+        <div class="garment">
+          <div class="garment-img"><span>Agbara Trouser</span></div>
+          <div class="garment-info">
+            <div class="gname">Agbara Wide Trouser</div>
+            <div class="gtype">Twill · Sizes 8–18</div>
+            <div class="gprice">₦19,500</div>
+            <a href="#contact" class="gbuy">Buy on WhatsApp →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="about">
+    <div class="wrap about-grid">
+      <div class="about-visual">
+        <span>"Clothing should fit your life, not the other way around."</span>
+      </div>
+      <div class="about-text">
+        <h2>Why Adunni & Co exists</h2>
+        <p>We started in 2023 making pieces for friends who were tired of choosing between "office appropriate" and
+          "actually nice." Today we design small, considered drops, fabrics sourced locally, fits tested on real bodies,
+          and delivery that doesn't take a month.</p>
+        <p>Every piece is made in small batches in Lagos, so when something sells out, it's genuinely gone. No mass
+          production, no guessing.</p>
+        <div class="about-stats">
+          <div>
+            <div class="stat-num">200+</div>
+            <div class="stat-label">Happy Customers</div>
+          </div>
+          <div>
+            <div class="stat-num">3 yrs</div>
+            <div class="stat-label">In Business</div>
+          </div>
+          <div>
+            <div class="stat-num">36</div>
+            <div class="stat-label">States We Ship To</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="how">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <h2>How to order</h2>
+          <p>No app to download, no account to create. Three steps, that's it.</p>
+        </div>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-mark">i.</div>
+          <h3>Pick your piece</h3>
+          <p>Browse the rack above and find what speaks to you. Check the size guide if you're unsure.</p>
+        </div>
+        <div class="step">
+          <div class="step-mark">ii.</div>
+          <h3>Message us</h3>
+          <p>Tap "Buy on WhatsApp," tell us your size, and we confirm availability immediately.</p>
+        </div>
+        <div class="step">
+          <div class="step-mark">iii.</div>
+          <h3>Pay & relax</h3>
+          <p>We send a secure payment link. Once paid, your piece ships within 2–4 working days.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-section" id="contact">
+    <h2>Ready to find your next favourite piece?</h2>
+    <p>Our team replies within minutes during business hours, Monday to Saturday.</p>
+    <div class="cta-row">
+      <a href="https://wa.me/2348104265437" class="btn-primary">Chat On WhatsApp →</a>
+      <a href="#collection" class="btn-ghost">Browse Collection</a>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="logo">Adunni <span>&Co</span></div>
+      <div class="footer-links">
+        <a href="#collection">Collection</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+    <!-- <div class="footer-copy">This is a sample website built to demonstrate the Visibility Starter Website package. Not a
+      real store.</div> -->
+  </footer>
+
+</body>
+
+</html>
